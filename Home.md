@@ -6,12 +6,12 @@ Using the polymorphism concept, the factory override mechanism returns a derived
   
  Note: The factory override ways are applicable for both uvm components and uvm objects.  
 There are two ways to override the factory -  
-**1. Type Override**    
+**1. Global Override**    
 **2. Instance Override**   
  
 ### 1.Type Override  
-In a type override, a substitute component class type is created instead of an original component class in the testbench hierarchy. It applies to all instances of that component type.(It means the changes done by type override are reflected for entires testbench)  
-There are two methods for type override -   
+In a global override, a substitute component class type is created instead of an original component class in the testbench hierarchy. It applies to all instances of that component type. (It means the changes done by type override are reflected for the entires testbench)  
+There are two methods for global override -   
 **1.set_type_ovrrride_by_type**  
 **Syntax**  
 `set_type_override_by_type(original_type::get_type(),substitute_type::get_type(),replace=1);`      
