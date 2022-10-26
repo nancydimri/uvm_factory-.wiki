@@ -19,7 +19,30 @@ The below table shows the flow of sequence and driver.
 |3.|Gives the sequence item to the driver| Drives the sequence item to DUT.|
 |4.|Wait for acknowledgement or response| Send the acknowledgement or response|
 
-   
+**Explanation**  
+For sequence, there are three predefined methods are there and these are-  
+**1.start_item(req)-**  
+This predefined method is used for waiting for the request and once the request generates, it unblocks and will generate the transaction. It is not mandatory to create the item without creating the item, we can use a predefined method(start_item(req)).   
+If we want to create_item (a user-defined) request. 
+**Syntax** 
+`req = **_seq_item::type_id::create(“req”);`    
+  This will create and initialize* a sequence_item or sequence*initialize – initialized to communicate with the specified sequencer.  
+
+
+
+**2.req.randomize**  
+For generating the transaction req.randomize()method is used. It generates the transaction and sends it to the driver for acknowledgement.  
+ 
+**3.finish_item(req)**  
+This method gives the sequence to the driver and waits for the acknowledgement.  
+
+Apart from these three, few predefined methods are there and these are-  
+ **wait_for_grant()** 
+This method call is blocking, Execution will be blocked until the method returns.
+1. This method issues a request to the current sequencer.  
+2.The sequencer grants on getting get_next_item() request from driver
+  
+  
 
    
  
