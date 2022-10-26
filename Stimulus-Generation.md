@@ -86,7 +86,8 @@ That response is sent back by using the item_done() to the sequence.
 Here. we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
 
 
-   
+Execution of the body(0 method only finishes after the execution of the driver methods.  
+
 
 
 
