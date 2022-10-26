@@ -23,8 +23,8 @@ The below table shows the flow of sequence and driver.
 For sequence, there are three predefined methods are there and these are-  
 **1.start_item(req)-**  
 This predefined method is used for waiting for the request and once the request generates, it unblocks and will generate the transaction. It is not mandatory to create the item without creating the item, we can use a predefined method(start_item(req)).   
-If we want to create_item (a user-defined) request. 
-**Syntax** 
+If we want to create_item (a user-defined) request.   
+**Syntax**   
 `req = **_seq_item::type_id::create(“req”);`    
   This will create and initialize* a sequence_item or sequence*initialize – initialized to communicate with the specified sequencer.  
 
@@ -37,12 +37,40 @@ For generating the transaction req.randomize()method is used. It generates the t
 This method gives the sequence to the driver and waits for the acknowledgement.  
 
 Apart from these three, few predefined methods are there and these are-  
- **wait_for_grant()** 
+
+**wait_for_grant()**   
 This method call is blocking, Execution will be blocked until the method returns.
 1. This method issues a request to the current sequencer.  
 2.The sequencer grants on getting get_next_item() request from driver
   
-  
+**send_request(req,re-randomize)**  
+re-randomize = 0 or re-randomize = 1; 
+ 
+ Send the requested item to the sequencer, which will forward it to the driver. If the re-randomize the bit is set, the item will be randomized before being sent to the driver.   
+
+**wait_for_item_done()**  
+ This call is optional. This task will block until the driver calls item_done or put.  
+
+**get_current_item()**  
+Returns the requested item currently being executed by the sequencer. If the sequencer is not currently executing an item, this method will return null.  
+
+**get_response(rsp)**  
+ This receives the response from the driver.  
+
+**Code Snap**  
+
+For drivers, there are mainly below methods -  
+**1.get_next_item(req)**  
+This method is used to send the request to get the sequence item and then wait for the sequence items.  After the execution of the finish_item(req), get_item(req) will be unblocked and have the transaction information.  
+**2. User-defined task**  
+Using that transaction information to drive to the DUT and driving the information to DUT is completely protocol dependent which means the UVM developer cannot come up with predefined methods. So, the driver of the data can be achieved by user-defined tasks. Once the stimulus has been driven to the DUT, if the DUT is giving any response, then that response is sent back to the sequence. 
+**3.item_done()**  
+That response is sent back by using the item_done() to the sequence.   
+
+   
+
+
+
 
    
  
