@@ -1,5 +1,7 @@
+
 ## Creating/using Sequences  
 A sequence is an object where transactions are going to be generated. Sequences are made up of several data items with different scenarios. Sequences can do operations on sequence items and also create sub-sequences.  
+ 
 _A sequence generates a series of sequence_items and sends it to the driver via the sequencer._    
 ## Advantage of using sequences  
 We can develop multiple test cases without having knowledge of the design's protocol. We need to think about various test scenarios based on which we can define sequences that can be used to generate the stimulus based on the constraints that we are writing.  
