@@ -28,8 +28,6 @@ If we want to create_item (a user-defined) request.
 `req = **_seq_item::type_id::create(“req”);`    
   This will create and initialize* a sequence_item or sequence*initialize – initialized to communicate with the specified sequencer.  
 
-
-
 **2.req.randomize**  
 For generating the transaction req.randomize()method is used. It generates the transaction and sends it to the driver for acknowledgement.  
  
@@ -57,7 +55,18 @@ Returns the requested item currently being executed by the sequencer. If the seq
 **get_response(rsp)**  
  This receives the response from the driver.  
 
-**Code Snap**  
+**Example**  
+  
+`task body();`  
+`start_item();`  
+`req.randomize();`  
+`finish_item(req);`  
+`endtask;`  
+
+body() is the only method use to write the sequences.  
+
+
+  
 
 For drivers, there are mainly below methods -  
 **1.get_next_item(req)**  
@@ -66,6 +75,16 @@ This method is used to send the request to get the sequence item and then wait f
 Using that transaction information to drive to the DUT and driving the information to DUT is completely protocol dependent which means the UVM developer cannot come up with predefined methods. So, the driver of the data can be achieved by user-defined tasks. Once the stimulus has been driven to the DUT, if the DUT is giving any response, then that response is sent back to the sequence. 
 **3.item_done()**  
 That response is sent back by using the item_done() to the sequence.   
+
+**Example**  
+`task run_phase(uvm_phase phase);`  
+`get_next_item(req);`  
+`//user-defined task;`  
+`item_done();`  
+`endtask`  
+
+Here. we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
+
 
    
 
