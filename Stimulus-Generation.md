@@ -65,7 +65,7 @@ Returns the requested item currently being executed by the sequencer. If the seq
 `finish_item(req);`  
 `endtask;`  
 
-body() is the only method use to write the sequences.  
+body() is the main method used to write the sequences while pre_body() and post_body() are useful callbacks to be used if required.   
 
 
   
