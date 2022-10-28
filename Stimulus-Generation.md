@@ -9,7 +9,10 @@ We can develop multiple test cases without having knowledge of the design's prot
 ## Sequence Creation  
 The sequence is written by extending from uvm_sequence. uvm_sequence is derived from an uvm_sequence_item. A sequence is parameterized with the type of sequence_item, this defines the type of the item sequence that will send/receive to/from the driver.  
 **Sequence Generation**
- (dia)  
+ 
+![uvm_generation_](https://user-images.githubusercontent.com/110443268/198511884-55516b80-cf23-4a61-8e04-86cb1b4b37dd.png)
+
+                      fig no. -1 : Sequence Generation 
 
 ## Sequence item flow  
 As we know, the sequencer is the mediator between the sequence and the driver for communication.  
@@ -108,7 +111,7 @@ The below code gives an idea about the sequence -
         endclass   
 
   **Output Snap**   
-Refer to fig -no-1[]
+Refer to fig -no-2[]
 
 
 For drivers, there are mainly below methods -  
@@ -164,7 +167,7 @@ Here, we are using the run_phase because the driver is a component and we can ma
 
 ![uvm_draw](https://user-images.githubusercontent.com/110443268/198509543-5b51e694-739c-4db0-933e-05ded9699c36.png)
 
-
+                 fig no.-2 : Output of sequence and driver 
 
 
    
