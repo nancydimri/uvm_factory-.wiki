@@ -67,7 +67,8 @@ Returns the requested item currently being executed by the sequencer. If the seq
 
 body() is the main method used to write the sequences while pre_body() and post_body() are useful callbacks to be used if required.   
 
-The below code gives an idea about the sequence -
+The below code gives an idea about the sequence -   
+
 **Code Snap**  
 
       class sequence1 extends uvm_sequence#(transaction);   
@@ -106,7 +107,9 @@ The below code gives an idea about the sequence -
 
         endclass   
 
-  
+  **Output Snap**   
+Refer to fig -no-1[]
+
 
 For drivers, there are mainly below methods -  
 **1.get_next_item(req)**  
