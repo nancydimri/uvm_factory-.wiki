@@ -157,6 +157,9 @@ Here, we are using the run_phase because the driver is a component and we can ma
 
      endclass :driver   
 
+**Output Snap**  
+
+![uvm_draw](https://user-images.githubusercontent.com/110443268/198509543-5b51e694-739c-4db0-933e-05ded9699c36.png)
 
 
 
