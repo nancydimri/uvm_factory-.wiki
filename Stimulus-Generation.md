@@ -67,6 +67,44 @@ Returns the requested item currently being executed by the sequencer. If the seq
 
 body() is the main method used to write the sequences while pre_body() and post_body() are useful callbacks to be used if required.   
 
+The below code gives an idea about the sequence -
+**Code Snap**  
+
+      class sequence1 extends uvm_sequence#(transaction);   
+        `uvm_object_utils(sequence1)    
+
+        function new(input string name="sequence1");     
+        super.new(name);     
+        endfunction      
+       transaction trans;   
+       virtual task pre_body();   
+       `uvm_info("SEQ1","Pre-Body",UVM_MEDIUM)   
+       endtask   
+
+       virtual task body();   
+
+      `uvm_info("SEQ1","Body",UVM_MEDIUM)   
+
+       `uvm_info("SEQ1","Sequence iten is created",UVM_NONE)   
+       trans= transaction::type_id::create("trans");   
+       `uvm_info("SEQ1","Waiting for the Grant from Driver",UVM_NONE)   
+        wait_for_grant();   
+        `uvm_info("SEQ1","Grant received now randomizing the data",UVM_NONE)   
+        assert(trans.randomize());   
+        trans.print();   
+       `uvm_info("SEQ1","Randmization done and now sent request to driver",UVM_NONE)   
+   
+       send_request(trans);   
+       `uvm_info("SEQ1","Waiting for item done response from driver",UVM_NONE)   
+        wait_for_item_done();   
+        `uvm_info("SEQ1","SEQ ended",UVM_NONE)   
+         endtask   
+
+         virtual task post_body();   
+         `uvm_info("SEQ1","Post-Body",UVM_NONE)   
+         endtask   
+
+        endclass   
 
   
 
@@ -85,10 +123,39 @@ That response is sent back by using the item_done() to the sequence.
 `item_done();`  
 `endtask`  
 
-Here. we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
+
+Execution of the body method only finishes after the execution of the driver methods.  
+ 
+**Code Snap**  
+
+Here, we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
 
 
-Execution of the body(0 method only finishes after the execution of the driver methods.  
+
+    class driver extends uvm_driver#(transaction);   
+
+    `uvm_component_utils(driver)   
+
+    transaction t;   
+
+    function new(input string name="driver",uvm_component parent = null);   
+       super.new(name,parent);   
+    endfunction   
+
+     virtual function void build_phase(uvm_phase phase);   
+     super.build_phase(phase);   
+     t=transaction::type_id::create("t");   
+     endfunction   
+
+     virtual task run_phase(uvm_phase phase);   
+     forever begin   
+     seq_item_port.get_next_item(t);   
+         /////////////////   
+     seq_item_port.item_done();   
+     end   
+     endtask   
+
+     endclass :driver   
 
 
 
