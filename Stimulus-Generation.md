@@ -176,7 +176,7 @@ As we know same as uvm_sequence class, the uvm_sequence driver is also a paramet
 
 
 
-![uvm_draw](https://user-images.githubusercontent.com/110443268/198509543-5b51e694-739c-4db0-933e-05ded9699c36.png)
+<img width="949" alt="seq1" src="https://user-images.githubusercontent.com/110443268/198863273-1cc82ebf-e3b0-4519-9e18-08e0808470a2.png">
 
                  fig no.-2 : Output of sequence and driver 
 
