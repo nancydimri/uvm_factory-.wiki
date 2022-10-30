@@ -42,9 +42,9 @@ This method gives the sequence to the driver and waits for the acknowledgement.
 Apart from these three, few predefined methods are there and these are-  
 
 **wait_for_grant()**   
-This method call is blocking, Execution will be blocked until the method returns.
+This method call is blocking, execution will be blocked until the method returns.
 1. This method issues a request to the current sequencer.  
-2.The sequencer grants on getting get_next_item() request from driver
+2. The sequencer grants on getting get_next_item() request from the driver.
   
 **send_request(req,re-randomize)**  
 re-randomize = 0 or re-randomize = 1; 
@@ -89,14 +89,14 @@ The below code gives an idea about the sequence -
 
       `uvm_info("SEQ1","Body",UVM_MEDIUM)   
 
-       `uvm_info("SEQ1","Sequence iten is created",UVM_NONE)   
+       `uvm_info("SEQ1","Sequence item is created",UVM_NONE)   
        trans= transaction::type_id::create("trans");   
        `uvm_info("SEQ1","Waiting for the Grant from Driver",UVM_NONE)   
         wait_for_grant();   
         `uvm_info("SEQ1","Grant received now randomizing the data",UVM_NONE)   
         assert(trans.randomize());   
         trans.print();   
-       `uvm_info("SEQ1","Randmization done and now sent request to driver",UVM_NONE)   
+       `uvm_info("SEQ1","Randomization done and now sent request to driver",UVM_NONE)   
    
        send_request(trans);   
        `uvm_info("SEQ1","Waiting for item done response from driver",UVM_NONE)   
@@ -112,7 +112,7 @@ The below code gives an idea about the sequence -
 
   **Output Snap**   
 Refer to fig -no-2[]
-
+As we know the uvm_sequence class is a parameterised class. Here, we are creating a class "sequence1" by extending the uvm_sequence class and passing a  parameter "transaction" which is our extended class of uvm_sequence_item where we ate creating data transactions. As these are object classes, we need to register it using `uvm_object_utils(). Function new for creating a memory block for the class (same as system Verilog). We can define the predefined methods inside the body() method which is already present in the uvm_sequence class. Here, we are using the object "trans" to the transaction class and creating it using the create() method. Firstly the sequence is waiting for the driver's response using the wait_for_grant() method. Once the grant is received it will randomize the transactions using randomize() function. Then it will create a send request to the driver using the send_request() method. Once request is received wait_for_item() method will be executed. 
 
 For drivers, there are mainly below methods -  
 **1.get_next_item(req)**  
