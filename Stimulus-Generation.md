@@ -121,8 +121,10 @@ For drivers, there are mainly below methods -
  
 **1.get_next_item(req)**  
 This method is used to send the request to get the sequence item and then wait for the sequence items.  After the execution of the finish_item(req), get_item(req) will be unblocked and have the transaction information.  
+  
 **2. User-defined task**  
-Using that transaction information to drive to the DUT and driving the information to DUT is completely protocol dependent which means the UVM developer cannot come up with predefined methods. So, the driver of the data can be achieved by user-defined tasks. Once the stimulus has been driven to the DUT, if the DUT is giving any response, then that response is sent back to the sequence. 
+Using that transaction information to drive to the DUT and driving the information to DUT is completely protocol dependent which means the UVM developer cannot come up with predefined methods. So, the driver of the data can be achieved by user-defined tasks. Once the stimulus has been driven to the DUT, if the DUT is giving any response, then that response is sent back to the sequence.  
+ 
 **3.item_done()**  
 That response is sent back by using the item_done() to the sequence.   
 
@@ -137,7 +139,7 @@ That response is sent back by using the item_done() to the sequence.
 Execution of the body method only finishes after the execution of the driver methods.  
  
 **Code Snap**  
-
+Below example gives more clarity about the working of the driver.  
 Here, we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
 
 
