@@ -38,7 +38,7 @@ If we want to create_item (a user-defined) request.
 For generating the transaction req. randomize()method is used. It generates the transaction and sends it to the driver for acknowledgment.  
  
 **3.finish_item(req)**  
-This method gives the sequence to the driver and waits for the acknowledgment.  
+This method gives the sequence to the driver and waits for the acknowledgement.  
 
 Apart from these three, few predefined methods are there and these are-  
 
@@ -70,6 +70,34 @@ Returns the requested item currently being executed by the sequencer. If the seq
 `endtask;`  
 
 body() is the main method used to write the sequences while pre_body() and post_body() are useful callbacks to be used if required.   
+
+**Example**    
+Here, in this example, we will get the proper structure for the complete uvm code.   
+   
+
+Before jumping to the sequence-related code example we need to understand about sequence_item class.  
+  
+The below code gives us a clear picture of sequence_item class.   
+   
+**Code Snap**  
+        
+    class transaction extends uvm_sequence_item;      
+    rand bit [6:0] a;    
+    rand bit [3:0] b;    
+    rand  bit [3:0] y;    
+    `uvm_object_utils_begin(transaction)   
+    `uvm_field_int(a,UVM_DEC)   
+    `uvm_field_int(b,UVM_HEX)   
+    `uvm_field_int(y,UVM_ALL_ON)   
+    `uvm_object_utils_end    
+     function new(input string name="transaction");   
+       super.new(name);   
+     endfunction   
+
+     endclass : transaction   
+   
+**Explaination**   
+Here, we are creating a transaction class by extending the uvm_sequence item. In this class, we are declaring the properties. Using the `uvm_object_utils_begin() register the class "transaction".Inside this, using uvm_fielde_*(variable, flag) as per uvm code guidance and at last, use uvm_object_utils_end to end the operation. After that using function new constructor for the "transaction" class.   
 
 The below code gives an idea about the sequence -   
 
@@ -181,7 +209,7 @@ As we know same as uvm_sequence class, the uvm_sequence driver is also a paramet
 
                  fig no.-2 : Output of sequence and driver 
 
-**agent**  
+**Agent**  
 
    class agent extends uvm_agent;   
 
@@ -206,8 +234,78 @@ As we know same as uvm_sequence class, the uvm_sequence driver is also a paramet
 
       endclass   
 
+**Explanation**  
+Here, we are creating an agent class "agent" by extending the uvm_agent class which is already present in the object class. Using `uvm_component_util , we are registering our "agent" class. After that declare the object for the driver and sequencer class. Then, create the constructor [function new()]  for the class "agent". Inside the build phase create the driver and sequencer using the "factory create method". Inside the connect phase, connecting the driver and sequencer.
 
+
+
+
+
+**environment**   
+
+   class environment extends uvm_env;   
+
+     `uvm_component_utils(environment)   
+     agent a;   
+     function new(string name="environment",uvm_component parent=null);   
+     super.new(name,parent);   
+     endfunction   
+
+     virtual function void build_phase(uvm_phase phase);    
+     super.build_phase(phase);    
+     a=agent::type_id::create("a",this);   
+     endfunction   
+
+    endclass      
    
+**Explaination**   
+Here, we are creating the "environment" class by extending the uvm_env class which is already predefined in the uvm_object class. Using `uvm_component_utils() for registering the class. Then, in the next line create an object to the "agent" class. After that declare a constructor function new for the environment class. Inside the bulid_phase, build the "agent" class.  
+
+
+
+**testbench**   
+
+    class test extends uvm_test;   
+    `uvm_component_utils(test)   
+
+    sequence1 s;   
+    environment env;   
+
+    function new(string name="test",uvm_component parent=null);   
+     super.new(name,parent);   
+     endfunction      
+
+    virtual function void build_phase(uvm_phase phase);   
+     super.build_phase(phase);   
+     env = environment::type_id::create("env",this);   
+     s=sequence1::type_id::create("s");    
+     endfunction   
+
+     virtual task run_phase(uvm_phase phase);   
+     phase.raise_objection(this);   
+
+     s.start(env.a.seqr);   
+
+     phase.drop_objection(this);   
+     endtask   
+
+     endclass      
+
+**Explanation**   
+Here, we are declaring the class "test" by extending the uvm_test. Declaring the object for sequence and environment. After that, use the function new constructor for the "test" class. Inside the build_phase, build the "environment" and the "sequence1" class using the factory create method. Inside the run_phase, we raise the objection and then use the start method, where the source is a sequence and the destination is a sequencer. After completion of the task drop the objection.       
+
+
  
+**module**   
+   
+           module tb;      
+       initial begin      
+           run_test("test");   
+        end   
+     endmodule   
+
+**Explanation**    
+Now, the final step is to declare the module. run_test is the predefined function.  
   
+ 
 
