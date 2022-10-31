@@ -99,7 +99,7 @@ The below code gives us a clear picture of sequence_item class.
 **Explaination**   
 Here, we are creating a transaction class by extending the uvm_sequence item. In this class, we are declaring the properties. Using the `uvm_object_utils_begin() register the class "transaction".Inside this, using uvm_fielde_*(variable, flag) as per uvm code guidance and at last, use uvm_object_utils_end to end the operation. After that using function new constructor for the "transaction" class.   
 
-The below code gives an idea about the sequence -   
+Now after the sequence item class next step is sequence. The below code gives an idea about the sequence -     
 
 **Code Snap**  
 
@@ -139,12 +139,14 @@ The below code gives an idea about the sequence -
 
         endclass   
 
-  **Output Snap**   
-Refer to fig -no-2[]  
+   
+**Explanation**  
 
 As we know the uvm_sequence class is a parameterised class. Here, we are creating a class "sequence1" by extending the uvm_sequence class and passing a  parameter "transaction" which is our extended class of uvm_sequence_item where we ate creating data transactions. As these are object classes, we need to register it using `uvm_object_utils(). Function new for creating a memory block for the class (same as system Verilog). We can define the predefined methods inside the body() method which is already present in the uvm_sequence class. Here, we are using the object "trans" to the transaction class and creating it using the create() method. Firstly the sequence is waiting for the driver's response using the wait_for_grant() method. Once the grant is received it will randomize the transactions using randomize() function. Then it will create a send request to the driver using the send_request() method. Once the request is received wait_for_item() method will be executed. 
 
 
+
+***
 
 For drivers, there are mainly below methods -   
  
@@ -168,9 +170,10 @@ That response is sent back by using the item_done() to the sequence.
 Execution of the body method only finishes after the execution of the driver methods.  
  
 **Code Snap**  
-Below example gives more clarity about the working of the driver.  
+The below example gives more clarity about the working of the driver.  
 Here, we are using the run_phase because the driver is a component and we can make use of phase to write the executable logic.  
-
+  
+**Code Snap**  
 
 
     class driver extends uvm_driver#(transaction);   
@@ -198,18 +201,16 @@ Here, we are using the run_phase because the driver is a component and we can ma
 
      endclass :driver   
 
-**Output Snap**   
-As we know same as uvm_sequence class, the uvm_sequence driver is also a parameterised class. Here, we are creating the driver class by extending the uvm_driver class. Here, we are using the build phase for building the transaction in this class. Then run phase is using the predefined methods because the run phase is used for time-consuming operations. seq_item_port.get_next_item(t) is used to send a request to the sequence for getting the transaction. Once the item is sent and the operation is done seq_item_port.item_done() will executed .  
+
+**Explanation**  
+ 
+As we know same as uvm_sequence class, the uvm_sequence driver is also a parameterised class. Here, we are creating the driver class by extending the uvm_driver class. Here, we are using the build phase for building the transaction in this class. Then run phase is using the predefined methods because the run phase is used for time-consuming operations. seq_item_port.get_next_item(t) is used to send a request to the sequence for getting the transaction. Once the item is sent and the operation is done seq_item_port.item_done() will executed.  
 
 
 
+Now, after sequence item , we need to create agent class.  
 
-
-<img width="949" alt="seq1" src="https://user-images.githubusercontent.com/110443268/198863273-1cc82ebf-e3b0-4519-9e18-08e0808470a2.png">
-
-                 fig no.-2 : Output of sequence and driver 
-
-**Agent**  
+**Code Snap**   
 
    class agent extends uvm_agent;   
 
@@ -238,10 +239,9 @@ As we know same as uvm_sequence class, the uvm_sequence driver is also a paramet
 Here, we are creating an agent class "agent" by extending the uvm_agent class which is already present in the object class. Using `uvm_component_util , we are registering our "agent" class. After that declare the object for the driver and sequencer class. Then, create the constructor [function new()]  for the class "agent". Inside the build phase create the driver and sequencer using the "factory create method". Inside the connect phase, connecting the driver and sequencer.
 
 
+Now, after this, we need to create an environment class.  
 
-
-
-**environment**   
+**Code Snap**
 
    class environment extends uvm_env;   
 
@@ -258,12 +258,14 @@ Here, we are creating an agent class "agent" by extending the uvm_agent class wh
 
     endclass      
    
-**Explaination**   
+**Explanation**   
+  
 Here, we are creating the "environment" class by extending the uvm_env class which is already predefined in the uvm_object class. Using `uvm_component_utils() for registering the class. Then, in the next line create an object to the "agent" class. After that declare a constructor function new for the environment class. Inside the bulid_phase, build the "agent" class.  
 
 
+Now, after creating an environment class we need to create test class. Below code is showing the creation of the test class.  
 
-**testbench**   
+**Code Snap** 
 
     class test extends uvm_test;   
     `uvm_component_utils(test)   
@@ -295,8 +297,7 @@ Here, we are creating the "environment" class by extending the uvm_env class whi
 Here, we are declaring the class "test" by extending the uvm_test. Declaring the object for sequence and environment. After that, use the function new constructor for the "test" class. Inside the build_phase, build the "environment" and the "sequence1" class using the factory create method. Inside the run_phase, we raise the objection and then use the start method, where the source is a sequence and the destination is a sequencer. After completion of the task drop the objection.       
 
 
- 
-**module**   
+At last, we are writing the module. Below code snap is for module creation.    
    
            module tb;      
        initial begin      
@@ -307,5 +308,11 @@ Here, we are declaring the class "test" by extending the uvm_test. Declaring the
 **Explanation**    
 Now, the final step is to declare the module. run_test is the predefined function.  
   
- 
+**Output Snap**   
+Below output snap shows all the method exution which we declared in the code. Here, in output we can see the random values of the variable a,band y.  
+   
+
+<img width="949" alt="seq1" src="https://user-images.githubusercontent.com/110443268/198863273-1cc82ebf-e3b0-4519-9e18-08e0808470a2.png">
+
+                 fig no.-2 : Output  
 
