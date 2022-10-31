@@ -29,15 +29,16 @@ For sequence, there are three predefined methods are there and these are-
 **1.start_item(req)-**  
 This predefined method is used for waiting for the request and once the request generates, it unblocks and will generate the transaction. It is not mandatory to create the item without creating the item, we can use a predefined method(start_item(req)).   
 If we want to create_item (a user-defined) request.   
+
 **Syntax**   
 `req = **_seq_item::type_id::create(“req”);`    
   This will create and initialize* a sequence_item or sequence*initialize – initialized to communicate with the specified sequencer.  
 
 **2.req.randomize**  
-For generating the transaction req.randomize()method is used. It generates the transaction and sends it to the driver for acknowledgement.  
+For generating the transaction req. randomize()method is used. It generates the transaction and sends it to the driver for acknowledgment.  
  
 **3.finish_item(req)**  
-This method gives the sequence to the driver and waits for the acknowledgement.  
+This method gives the sequence to the driver and waits for the acknowledgment.  
 
 Apart from these three, few predefined methods are there and these are-  
 
@@ -89,14 +90,14 @@ The below code gives an idea about the sequence -
 
       `uvm_info("SEQ1","Body",UVM_MEDIUM)   
 
-       `uvm_info("SEQ1","Sequence item is created",UVM_NONE)   
+       `uvm_info("SEQ1","Sequence item is created", UVM_NONE)   
        trans= transaction::type_id::create("trans");   
-       `uvm_info("SEQ1","Waiting for the Grant from Driver",UVM_NONE)   
+       `uvm_info("SEQ1","Waiting for the Grant from Driver", UVM_NONE)   
         wait_for_grant();   
-        `uvm_info("SEQ1","Grant received now randomizing the data",UVM_NONE)   
+        `uvm_info("SEQ1","Grant received now randomizing the data", UVM_NONE)   
         assert(trans.randomize());   
         trans.print();   
-       `uvm_info("SEQ1","Randomization done and now sent request to driver",UVM_NONE)   
+       `uvm_info("SEQ1","Randomization done and now sent a request to the driver", UVM_NONE)   
    
        send_request(trans);   
        `uvm_info("SEQ1","Waiting for item done response from driver",UVM_NONE)   
