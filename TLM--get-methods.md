@@ -98,12 +98,13 @@ The below code is for the receiving class.
 Here, the receiving class getport is uvm_blocking_get_port to receive the transaction. The build phase is used to build the get port and the run phase is used to get the transaction from the sender. Inside the run phase,we are creating the objection and after getting the transaction drop the objection.  
 
 **Step-4**  
-
+Now need to create the connection between the sender and receiver  
+**Code Snap**  
   
     class my_test extends uvm_test;    
     `uvm_component_utils(my_test)   
     sender sndr;   
-    reciever rcvr;   
+    receiver rcvr;   
     function new(string name = "my_test",uvm_component parent =null);   
     super.new(name,parent);   
     endfunction   
@@ -123,7 +124,32 @@ Here, the receiving class getport is uvm_blocking_get_port to receive the transa
 
     endclass   
 
+Here, the my_test class is extended from uvm_test class. In the build_phase, we create sender and receiver class type_id using create method. For the connection between sender and receiver, we are using the connect phase.  
+
+**Output Snap**  
+
+
+
+***
+### Non-blocking TLM getport  
+The non_blocking get port is declared by -
+**Syntax-**  
+`uvm_nonblocking_port #(transaction) name_of_port`   
+       or 
+`uvm_nonblocking_exp #(transaction,class_name) name_of_port`  
+For using the non-blocking ports we should know two methods and these are -  
+**1.try_get**  
+The sender tries to see get is successful or not.  
+ 
+**2.can_get**
+See if the seder is ready to transfer or not.  
+
+**Using try_get method**  
+Firstly create a transaction class for data packets.  Same as above step-1 for blocking get method.  
+After that, we need to create a sender class. Below the code, snap gives you the  
+
   
+     
 
     
 
