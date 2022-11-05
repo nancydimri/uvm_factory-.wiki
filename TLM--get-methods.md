@@ -1,4 +1,4 @@
-## GET PORT  
+## TLM GET PORT  
 A component can request to receive the transaction from another component using the get port.  
 Here, the consumer component will be implemented with the TLM get to port and the producer component will be implemented with the TLM get export. The implementation gives the sender a chance to define what needs to be sent to the requestor.  
  This is just the opposite of the put port which is studied above.  
@@ -8,18 +8,123 @@ Here also the port can be of two types-
 
 ### Blocking get port  
 The blocking get port is declared by -  
-**Syntax-** uvm_blocking_get_port #(packet) name;    // for port    
+**Syntax-** `uvm_blocking_get_port #(packet) name;    // for port `   
  
-            uvm_blocking_get_imp #(packet,class_name) name;   //for import 
+           ` uvm_blocking_get_imp #(packet,class_name) name;   //for import `
 
 For the uvm_blocking_get_port we only need to pass one argument which is the class name of the out transaction class where we are declaring our data, here packet is our transaction class name. In the case of uvm_blocking_get_imp, we need to pass only two arguments one is the transaction class name and the other is the class name where we are declaring the import port.  
 
 For more clarity, let's consider below example-  
 **Example**  
 Step - 1: Create the transaction class for extends from the uvm_object class.  
+**Code Snap**     
+   
+    class transaction extends uvm_object;     
+      
+    rand bit [3:0] a;   
+    rand bit [4:0] b;   
+
+    `uvm_object_utils_begin(transaction)   
+    `uvm_field_int(a,UVM_DEFAULT)   
+    `uvm_field_int(b,UVM_BIN)   
+    `uvm_object_utils_end   
+
+    function new (string st="transaction");   
+    super.new(st);   
+    endfunction   
+    endclass   
+
+ The above code snap is of transaction class extends from the uvm_object class.`uvm_object_utils(transaction) is used to register the class. Declaring two data members 'a' and 'b'.Function new is a constructor for transaction class.  
+
+**Step-2**  
+Now we need to write the code for the sender and receiver class for transferring the data using the TLM ports.  
 **Code Snap**   
 
+    class sender extends uvm_component;     
+    `uvm_component_utils(sender);   
+    uvm_blocking_get_imp #(transaction,sender) get_imp;   
+    transaction trans;   
+    function new ( string name ="sender",uvm_component parent = null);   
+    super.new(name,parent);   
+    endfunction   
+
+
+    virtual function void build_phase(uvm_phase phase);   
+    super.build_phase(phase);   
+    get_imp=new("get_imp",this);   
+    endfunction   
+
+    virtual task get(output transaction trans);    
+    trans=new();  // create new packet   
+    void'(trans.randomize());   
+    #5   
+
+    `uvm_info("Sender","Reciever has requested for transaction",UVM_NONE);   
+    trans.print(uvm_default_table_printer);   
+    endtask   
+    endclass   
+
+Here the class 'sender' extends from uvm_component class which is used to send the transaction. The  uvm_blocking_get_imp  is used as a TLM port and passes two arguments#(transaction, sender)  one is the packet class and the other is the sender class name where the port is using #(transaction, sender). In the build_phase, we are building the import port. Declaring a task get() [build-in task] in which memory creation and randomization have occurred and then after 5ns, this class received the request from the receiver class. At last, data is printed in table format.  
+
+**Step-3**  
+The below code is for the receiving class.  
+**Code Snap**  
+
+    class receiver extends uvm_component;   
+    `uvm_component_utils(receiver)   
+    uvm_blocking_get_port #(transaction) get_port;      
+
+    function new (string name ="receiver",uvm_component parent=null);   
+    super.new(name,parent);   
+    endfunction   
+
+    virtual function void build_phase(uvm_phase phase);   
+    get_port=new("get_port",this);   
+    endfunction   
+
+    virtual task run_phase(uvm_phase phase);   
+    transaction trans;   
+    phase.raise_objection(this);   
+    for(int i=0;i<=4;i++)begin   
+    get_port.get(trans);   
+    `uvm_info("Reciever", "Just now received a transaction from the receiver",UVM_NONE)   
+    phase.print(uvm_default_table_printer);   
+    end   
+    phase.drop_objection(this);   
+    endtask   
+
+    endclass   
+
+Here, the receiving class getport is uvm_blocking_get_port to receive the transaction. The build phase is used to build the get port and the run phase is used to get the transaction from the sender. Inside the run phase,we are creating the objection and after getting the transaction drop the objection.  
+
+**Step-4**  
+
   
+ class my_test extends uvm_test;
+  `uvm_component_utils(my_test)
+ sender sndr;
+ reciever rcvr;
+  function new(string name = "my_test",uvm_component parent =null);
+    super.new(name,parent);
+  endfunction
+
+    virtual function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+
+    sndr=sender::type_id::create("sndr",this);
+    rcvr=reciever::type_id::create("rcvr",this);
+  endfunction
+
+//Connection between sender to reciever
+virtual function void connect_phase(uvm_phase phase);
+//super.connect_phase(phase);
+rcvr.get_port.connect(sndr.get_imp);
+endfunction
+
+endclass
+
+  
+
     
 
 
