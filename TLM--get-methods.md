@@ -70,58 +70,58 @@ Here the class 'sender' extends from uvm_component class which is used to send t
 The below code is for the receiving class.  
 **Code Snap**  
 
-    class receiver extends uvm_component;   
-    `uvm_component_utils(receiver)   
-    uvm_blocking_get_port #(transaction) get_port;      
+     class receiver extends uvm_component;      
+     `uvm_component_utils(receiver)      
+     uvm_blocking_get_port #(transaction) get_port;         
 
-    function new (string name ="receiver",uvm_component parent=null);   
-    super.new(name,parent);   
-    endfunction   
+     function new (string name ="receiver",uvm_component parent=null);      
+     super.new(name,parent);      
+     endfunction      
 
-    virtual function void build_phase(uvm_phase phase);   
-    get_port=new("get_port",this);   
-    endfunction   
+    virtual function void build_phase(uvm_phase phase);      
+    get_port=new("get_port",this);      
+    endfunction       
 
-    virtual task run_phase(uvm_phase phase);   
-    transaction trans;   
-    phase.raise_objection(this);   
-    for(int i=0;i<=4;i++)begin   
-    get_port.get(trans);   
-    `uvm_info("Reciever", "Just now received a transaction from the receiver",UVM_NONE)   
-    phase.print(uvm_default_table_printer);   
-    end   
-    phase.drop_objection(this);   
-    endtask   
+    virtual task run_phase(uvm_phase phase);      
+    transaction trans;      
+    phase.raise_objection(this);      
+    for(int i=0;i<=4;i++)begin      
+    get_port.get(trans);      
+    `uvm_info("Reciever", "Just now received a transaction from the receiver",UVM_NONE)      
+    phase.print(uvm_default_table_printer);      
+    end      
+    phase.drop_objection(this);      
+    endtask       
 
-    endclass   
+    endclass      
 
 Here, the receiving class getport is uvm_blocking_get_port to receive the transaction. The build phase is used to build the get port and the run phase is used to get the transaction from the sender. Inside the run phase,we are creating the objection and after getting the transaction drop the objection.  
 
 **Step-4**  
 
   
- class my_test extends uvm_test;
-  `uvm_component_utils(my_test)
- sender sndr;
- reciever rcvr;
-  function new(string name = "my_test",uvm_component parent =null);
-    super.new(name,parent);
-  endfunction
+    class my_test extends uvm_test;    
+    `uvm_component_utils(my_test)   
+    sender sndr;   
+    reciever rcvr;   
+    function new(string name = "my_test",uvm_component parent =null);   
+    super.new(name,parent);   
+    endfunction   
 
-    virtual function void build_phase(uvm_phase phase);
-    super.build_phase(phase);
+    virtual function void build_phase(uvm_phase phase);   
+    super.build_phase(phase);   
 
-    sndr=sender::type_id::create("sndr",this);
-    rcvr=reciever::type_id::create("rcvr",this);
-  endfunction
+    sndr=sender::type_id::create("sndr",this);       
+    rcvr=receiver::type_id::create("rcvr",this);   
+    endfunction   
 
-//Connection between sender to reciever
-virtual function void connect_phase(uvm_phase phase);
-//super.connect_phase(phase);
-rcvr.get_port.connect(sndr.get_imp);
-endfunction
+    //Connection between sender to receiver   
+    virtual function void connect_phase(uvm_phase phase);   
+    //super.connect_phase(phase);   
+    rcvr.get_port.connect(sndr.get_imp);   
+    endfunction   
 
-endclass
+    endclass   
 
   
 
