@@ -3,7 +3,7 @@ A component can request to receive the transaction from another component using 
 Here, the consumer component will be implemented with the TLM get to port and the producer component will be implemented with the TLM get export. The implementation gives the sender a chance to define what needs to be sent to the requestor.  
 
 ![get_method drawio](https://user-images.githubusercontent.com/110443268/200162518-b6f085b8-81bc-40ec-8483-b201cf3b4d78.png)
-
+           fig-1 Block diagram for get method tlm ports 
   
  This is just the opposite of the put port which is studied above.  
 Here also the port can be of two types-  
@@ -136,7 +136,7 @@ The below output snap shows the receiver gets data packets for two times from th
 
 <img width="926" alt="block" src="https://user-images.githubusercontent.com/110443268/200161553-30ce3172-4dc5-4919-aa7b-3b73d85258cc.png">
 
-
+                    fig0no-2: Output for blocking TLM port 
 
 ***
 ### Non-blocking TLM getport  
@@ -319,7 +319,12 @@ Now, code for receiving component.
 The above code shows the working of receiving component.  
  
 **Output Snap**  
-     
+  
+<img width="920" alt="can1" src="https://user-images.githubusercontent.com/110443268/200185263-d71a21f8-590e-4ea7-a7d4-523aef7fb881.png">
+<img width="916" alt="can2" src="https://user-images.githubusercontent.com/110443268/200185265-afab3f40-5ff6-4454-841e-2842232b31c6.png">
+ 
+                             fig-no-4 :Output for can_get port method
+The above snap is for the output of the can_get method.    
 
 
 
