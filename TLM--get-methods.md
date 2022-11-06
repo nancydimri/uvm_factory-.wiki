@@ -1,6 +1,10 @@
 ## TLM GET PORT  
 A component can request to receive the transaction from another component using the get port.  
 Here, the consumer component will be implemented with the TLM get to port and the producer component will be implemented with the TLM get export. The implementation gives the sender a chance to define what needs to be sent to the requestor.  
+
+![get_method drawio](https://user-images.githubusercontent.com/110443268/200162518-b6f085b8-81bc-40ec-8483-b201cf3b4d78.png)
+
+  
  This is just the opposite of the put port which is studied above.  
 Here also the port can be of two types-  
 1. Blocking port  
