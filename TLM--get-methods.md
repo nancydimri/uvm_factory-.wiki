@@ -128,6 +128,10 @@ Here, the my_test class is extended from uvm_test class. In the build_phase, we 
 
 **Output Snap**  
 
+The below output snap shows the receiver gets data packets for two times from the sender and time delay is also shows the blocking nature of port.    
+
+<img width="926" alt="block" src="https://user-images.githubusercontent.com/110443268/200161553-30ce3172-4dc5-4919-aa7b-3b73d85258cc.png">
+
 
 
 ***
@@ -216,9 +220,15 @@ After declaring the sender component, now need to create a receiver component cl
 
     endclass    
 
-  The above is for the receiver component. In the run_phase, here we are using for loop for getting the transaction 4 times if sender send the transaction.  
+  The above is for the receiver component. In the run_phase, here we are using for loop for getting the transaction 2 times if the sender sends the transaction.  
 
 **Output Snap**  
+The below output snap shows that first receiver has to request for transaction data then only will send tor transfer the data.  
+
+
+<img width="903" alt="try" src="https://user-images.githubusercontent.com/110443268/200161570-7d516d2e-6b05-408d-a85a-eb87df8f90fe.png">
+                     
+                                Fig -no :   - Output of TLM get port using non_blocking try method  
 
 **Using can_get method**  
 In this method, to see whether the sender is ready to transfer the data packets or not.  
