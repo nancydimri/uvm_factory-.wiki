@@ -137,6 +137,7 @@ The non_blocking get port is declared by -
 `uvm_nonblocking_port #(transaction) name_of_port`   
        or 
 `uvm_nonblocking_exp #(transaction,class_name) name_of_port`  
+  
 For using the non-blocking ports we should know two methods and these are -  
 **1.try_get**  
 The sender tries to see get is successful or not.  
@@ -146,15 +147,165 @@ See if the seder is ready to transfer or not.
 
 **Using try_get method**  
 Firstly create a transaction class for data packets.  Same as above step-1 for blocking get method.  
-After that, we need to create a sender class. Below the code, snap gives you the  
+After that, we need to create a sender class which sends the transaction. Let's see the below code -
+**Code Snap**  
 
+     // Creating a sender class which extends uvm_component class   
+     class sender extends uvm_component;   
+     `uvm_component_utils(sender);   
+     uvm_nonblocking_get_imp #(transaction,sender) get_imp;   
+     transaction trans;   
+     function new ( string name ="sender",uvm_component parent = null);   
+     super.new(name,parent);   
+     endfunction   
+
+
+     virtual function void build_phase(uvm_phase phase);   
+     super.build_phase(phase);   
+     get_imp=new("get_imp",this);   
+     endfunction   
+
+     virtual function bit try_get(output transaction trans);   
+     trans=new();  // create new packet   
+
+     void'(trans.randomize());   
+     `uvm_info("Sender","receiver has requested for the transaction",UVM_NONE);   
+     trans.print(uvm_default_table_printer);   
+     return 1;   
+     endfunction         
+
+     virtual function bit can_get();   
+     endfunction   
+
+     endclass   
+
+In the above code, declaring one non-blocking port which is uvm_nonblocking_imp. As the try_get method is a function, we can not give a delay inside it and hence it will not show any blocking behaviour. After receiving a request from the receiver it will send the transactions. 
   
-     
-
+After declaring the sender component, now need to create a receiver component class. The below code is for the receiver component which also extends from uvm_component class.   
+      
+**Code Snap**  
     
+    // Creating a receiver class  
+    class receiver extends uvm_component;   
+    `uvm_component_utils(receiver)   
+    uvm_nonblocking_get_port #(transaction) get_port;   
+
+    function new (string name ="receiver",uvm_component parent=null);   
+    super.new(name,parent);   
+    endfunction   
+
+    virtual function void build_phase(uvm_phase phase);   
+    super.build_phase(phase);   
+    get_port=new("get_port",this);   
+    endfunction   
+
+    virtual task run_phase(uvm_phase phase);   
+    transaction trans;   
+    phase.raise_objection(this);   
+    for(int i=0;i<=4;i++)begin   
+    if(get_port.try_get(trans))   
+    `uvm_info("receiver","Just now received transaction from receiver",UVM_NONE)         
+    else   
+    `uvm_info("receiver", "Transaction not received",UVM_NONE)      
+
+    phase.print(uvm_default_table_printer);      
+    `uvm_info("receiver", "DONE",UVM_NONE)   
+    end   
+    phase.drop_objection(this);   
+    endtask   
+
+    endclass    
+
+  The above is for the receiver component. In the run_phase, here we are using for loop for getting the transaction 4 times if sender send the transaction.  
+
+**Output Snap**  
+
+**Using can_get method**  
+In this method, to see whether the sender is ready to transfer the data packets or not.  
+Instead of directly trying to get the packet the receiver can first see whether the sender is ready or not. Below code snap for the sender and receiver component gives a clear idea about the can_get method.    
+Sender component code-  
+
+**Code Snap**  
+
+    // Creating a sender class which extends uvm_component class   
+    class sender extends uvm_component;   
+    `uvm_component_utils(sender);   
+    uvm_nonblocking_get_imp #(transaction,sender) get_imp;   
+    transaction trans;   
+    function new ( string name ="sender",uvm_component parent = null);   
+    super.new(name,parent);   
+    endfunction   
+
+
+    virtual function void build_phase(uvm_phase phase);   
+    super.build_phase(phase);   
+    get_imp=new("get_imp",this);     
+    endfunction   
+
+    virtual function bit try_get(output transaction trans);     
+    trans=new();  // create new packet   
+
+    void'(trans.randomize());   
+    `uvm_info("Sender","Reciever has requested for the transaction",UVM_NONE);   
+    trans.print(uvm_default_table_printer);   
+    return 1;   
+    endfunction   
+
+    virtual function bit can_get();   
+    bit ready;     
+    void'( std::randomize(ready)with{ready dist{0:/80,1:/10};});   
+    return ready;   
+    endfunction      
+
+    endclass   
+
+Here the function can_get is using the inline constraint for weight distribution. So that it will create the probability concept for data packets occurring.  
 
 
 
+
+Now, code for receiving component.  
+
+**Code snap**  
+
+    // Creating a receiver class   
+    class receiver extends uvm_component;   
+    `uvm_component_utils(receiver)   
+    uvm_nonblocking_get_port #(transaction) get_port;   
+
+    function new (string name ="receiver",uvm_component parent=null);   
+    super.new(name,parent);   
+    endfunction      
+
+    virtual function void build_phase(uvm_phase phase);   
+    super.build_phase(phase);   
+    get_port=new("get_port",this);   
+    endfunction   
+
+    virtual task run_phase(uvm_phase phase);   
+    transaction trans;   
+    phase.raise_objection(this);   
+    for(int i=0;i<=4;i++)begin   
+    while(!get_port.can_get())begin   
+    #10 `uvm_info("Reciever","Check can_get() is ready",UVM_NONE)      
+    end      
+    `uvm_info("Receiver","Sender is ready,get transaction now",UVM_NONE)      
+    if(get_port.try_get(trans))   
+    `uvm_info("Reciever","Just now received transaction from receiver",UVM_NONE)   
+    else   
+    `uvm_info("Receiver","Transaction not received",UVM_NONE)        
+
+    phase.print(uvm_default_table_printer);   
+    `uvm_info("Reciever","DONE",UVM_NONE)   
+    end  
+    phase.drop_objection(this);   
+    endtask      
+    endclass   
+
+The above code shows the working of receiving component.  
+ 
+**Output Snap**  
+     
 
 
 
